@@ -1,8 +1,8 @@
-/* Estilo geral do site — nada muito complicado */
+/* Estilo geral */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #faf7ef; /* tom areia */
+    background-color: #e6f2ff; /* azul suave */
 }
 
 /* Cabeçalho */
@@ -19,47 +19,52 @@ header {
 /* Menu */
 nav a {
     color: white;
-    margin: 0 10px;
+    margin: 5px 10px;
     text-decoration: none;
     font-weight: bold;
 }
 
-nav a.ativo {
-    text-decoration: underline;
-}
-
-/* Área central usada nas páginas que já estavam prontas */
-.container {
-    max-width: 900px;
-    margin: 0 auto;      /* CENTRALIZA */
-    padding: 20px;
-    text-align: justify;
-}
-
-/* Área central usada nas páginas novas (metodologia, resultados etc.) */
+/* Área central */
+.container,
 .conteudo {
     max-width: 900px;
-    margin: 0 auto;      /* CENTRALIZA */
+    margin: 0 auto;
     padding: 20px;
     text-align: justify;
 }
 
-/* Títulos com cor Angola */
+/* Títulos */
 h1, h2 {
     color: #8b0000; /* vermelho Angola */
+    text-align: center;
 }
 
 /* Botões */
 .btn {
-    background-color: #d1a04c; /* amarelo queimado */
+    background-color: #d1a04c;
     padding: 12px 18px;
     border-radius: 6px;
     text-decoration: none;
     color: black;
     font-weight: bold;
     display: inline-block;
-    margin-right: 10px;
-    margin-top: 10px;
+    margin: 10px 5px;
+}
+
+/* Galeria */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 /* Rodapé */
@@ -71,50 +76,19 @@ footer {
     text-align: center;
     font-size: 14px;
 }
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
-    text-align: center;
-    padding: 20px;
-}
 
-.galeria {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 30px;
-}
+/* Ajustes para celular */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
 
-.galeria img {
-    width: 250px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    nav {
+        margin-top: 10px;
+    }
 
-}
-
-gallery-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  padding: 20px;
-  justify-items: center;
-}
-
-/* Estilo das imagens */
-.gallery-container img {
-  width: 250px;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 15px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Efeito ao passar o mouse */
-.gallery-container img:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    h1 {
+        font-size: 1.5rem;
+    }
 }
